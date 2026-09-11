@@ -355,16 +355,16 @@ function updateDashboardUI() {
     // Оновлення головного балансу
     const balance = income - expense;
     if(document.getElementById('total-balance')) {
-        document.getElementById('total-balance').textContent = `${CURRENCY}${balance >= 0 ? formatMoney(balance) : '0'}`;
+        const sign = balance < 0 ? '-' : '';
+        document.getElementById('total-balance').textContent = `${sign}${CURRENCY}${formatMoney(Math.abs(balance))}`;
     }
     
-    // Оновлення кільця фінансового здоров'я (Ratio)
-    const ring = document.getElementById('balance-ring');
-    const percentText = document.getElementById('balance-percent');
-    if (ring && percentText) {
-        let percent = income > 0 ? Math.max(0, Math.round((balance / income) * 100)) : 0;
-        ring.style.strokeDashoffset = 251.2 - (percent / 100) * 251.2;
-        percentText.textContent = `${percent}%`;
+    // ОНОВЛЕННЯ НОВИХ КАРТОК ДОХОДІВ ТА ВИТРАТ
+    if(document.getElementById('card-income')) {
+        document.getElementById('card-income').textContent = `+${CURRENCY}${formatMoney(income)}`;
+    }
+    if(document.getElementById('card-expense')) {
+        document.getElementById('card-expense').textContent = `-${CURRENCY}${formatMoney(expense)}`;
     }
 
     // Відображення прогресу "Мрії"
